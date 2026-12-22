@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #E6C97A;
+  --color-gold-light: #E6C97A;
+  --color-gold-dim: #E6C97A;
+  --color-teal: #4DD9C9;
+  --color-teal-dim: #2A9B8E;
+  --color-surface: #0D0F0E;
+  --color-border: #1E2422;
+  --font-display: var(--font-satoshi);
+  --font-sans: var(--font-satoshi);
+}
+
+html {
+  font-size: 16px; /* 1rem = 16px baseline */
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+  background: #08090A;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #E6C97A33;
+  color: #E6C97A;
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-25%); }
+}
+
+@keyframes marquee-right {
+  from { transform: translateX(-25%); }
+  to   { transform: translateX(0); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 40s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 40s linear infinite;
+}
+
+@media (max-width: 639px) {
+  .animate-marquee-left  { animation-duration: 22.5s; }
+  .animate-marquee-right { animation-duration: 22.5s; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes light-sweep {
+  0%     { transform: translateX(-160%); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  93%    { transform: translateX(260%);  opacity: 1; }
+  93.1%  { transform: translateX(-160%); opacity: 0; }
+  99%    { transform: translateX(-160%); opacity: 0; }
+  100%   { transform: translateX(-160%); opacity: 1; }
+}
+
+.animate-light-sweep {
+  animation: light-sweep 21.5s linear infinite;
+}
